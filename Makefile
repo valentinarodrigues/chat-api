@@ -1,4 +1,4 @@
-.PHONY: install bootstrap synth deploy destroy seed-secrets
+.PHONY: install bootstrap synth deploy destroy seed-secrets generate-catalog
 
 VENV := .venv
 PIP  := $(VENV)/bin/pip
@@ -20,6 +20,13 @@ deploy: install
 destroy:
 	$(CDK) destroy
 
+# Scan GitHub for repos with 'product' in the name and regenerate catalog.yaml
+# Requires: GITHUB_TOKEN and GITHUB_ORG env vars
+generate-catalog:
+	$(VENV)/bin/pip install pyyaml requests -q
+	GITHUB_TOKEN=$(GITHUB_TOKEN) GITHUB_ORG=$(GITHUB_ORG) \
+	  $(VENV)/bin/python3 scripts/generate_catalog.py
+
 # Populate secrets after first deploy — fill in real values before running
 seed-secrets:
 	@echo "Seeding secrets (edit values in this target before running)"
@@ -35,3 +42,6 @@ seed-secrets:
 	aws secretsmanager put-secret-value \
 	  --secret-id chat-api/github \
 	  --secret-string '{"token":"<GITHUB_PAT>"}'
+	aws secretsmanager put-secret-value \
+	  --secret-id chat-api/api-auth \
+	  --secret-string '{"token":"<INTERNAL_API_BEARER_TOKEN>"}'

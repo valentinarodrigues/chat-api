@@ -50,6 +50,11 @@ class ChatApiStack(cdk.Stack):
             secret_name="chat-api/github",
             description='{"token": "<GitHub PAT with read:repo,read:org>"}',
         )
+        api_auth_secret = sm.Secret(
+            self, "ApiAuthSecret",
+            secret_name="chat-api/api-auth",
+            description='{"token": "<Bearer token for all internal API calls>"}',
+        )
 
         # ── Lambda ──────────────────────────────────────────────────────────
         fn = lambda_.Function(
@@ -80,7 +85,8 @@ class ChatApiStack(cdk.Stack):
                 "CONFLUENCE_SECRET_ARN": confluence_secret.secret_arn,
                 "GITHUB_SECRET_ARN": github_secret.secret_arn,
                 "OPENAI_MODEL": "gpt-4o",
-                "MOCK_MODE": "true",   # set to "false" when real api-usage table is ready
+                "MOCK_MODE": "true",             # set to "false" when real api-usage table is ready
+                "API_AUTH_SECRET_ARN": api_auth_secret.secret_arn,
             },
         )
 
@@ -99,7 +105,7 @@ class ChatApiStack(cdk.Stack):
         )
 
         # ── IAM: Secrets (read-only) ────────────────────────────────────────
-        for secret in [openai_secret, jira_secret, confluence_secret, github_secret]:
+        for secret in [openai_secret, jira_secret, confluence_secret, github_secret, api_auth_secret]:
             secret.grant_read(fn)
 
         # ── API Gateway ──────────────────────────────────────────────────────

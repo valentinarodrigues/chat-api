@@ -1,0 +1,130 @@
+# API Catalog — managed by scripts/generate_catalog.py
+# Run 'make generate-catalog' to refresh from GitHub.
+# product_page_url fields marked TODO need manual population.
+
+apis:
+  - id: payments-product
+    name: Payments API
+    description: Process payments, issue refunds, and manage billing operations
+    product_page_url: "TODO: https://internal.co/products/payments"
+    github_path: your-org/payments-product/api-specification.yml
+    base_url: https://api.payments.internal/v1
+    tags: [payments, billing, refunds, finance]
+    version: "2.1.0"
+    endpoints:
+      - method: POST
+        path: /payments
+        summary: Initiate a payment
+        tags: [payments]
+      - method: GET
+        path: /payments/{id}
+        summary: Get payment status by ID
+        tags: [payments]
+      - method: POST
+        path: /refunds
+        summary: Issue a refund for a payment
+        tags: [refunds]
+      - method: GET
+        path: /billing/summary
+        summary: Get billing summary for a caller
+        tags: [billing]
+
+  - id: weather-product
+    name: Weather API
+    description: Real-time weather conditions and multi-day forecast data for global locations
+    product_page_url: "TODO: https://internal.co/products/weather"
+    github_path: your-org/weather-product/api-specification.yml
+    base_url: https://api.weather.internal/v1
+    tags: [weather, forecast, climate, geo]
+    version: "1.0.0"
+    endpoints:
+      - method: GET
+        path: /forecast/daily
+        summary: Get daily weather forecast for a location
+        tags: [forecast]
+      - method: GET
+        path: /forecast/hourly
+        summary: Get hourly weather forecast
+        tags: [forecast]
+      - method: GET
+        path: /current
+        summary: Get current weather conditions
+        tags: [weather]
+
+  - id: user-product
+    name: User Management API
+    description: User registration, authentication, and profile management
+    product_page_url: "TODO: https://internal.co/products/users"
+    github_path: your-org/user-product/api-specification.yml
+    base_url: https://api.users.internal/v1
+    tags: [users, auth, identity, profiles]
+    version: "3.0.0"
+    endpoints:
+      - method: POST
+        path: /users
+        summary: Register a new user
+        tags: [users]
+      - method: GET
+        path: /users/{id}
+        summary: Get user profile by ID
+        tags: [users]
+      - method: PUT
+        path: /users/{id}
+        summary: Update user profile
+        tags: [users]
+      - method: POST
+        path: /auth/token
+        summary: Authenticate and get access token
+        tags: [auth]
+      - method: DELETE
+        path: /auth/token
+        summary: Revoke access token (logout)
+        tags: [auth]
+
+  - id: inventory-product
+    name: Inventory API
+    description: Stock levels, reservations, and warehouse management
+    product_page_url: "TODO: https://internal.co/products/inventory"
+    github_path: your-org/inventory-product/api-specification.yml
+    base_url: https://api.inventory.internal/v1
+    tags: [inventory, stock, warehouse, fulfillment]
+    version: "1.5.0"
+    endpoints:
+      - method: GET
+        path: /stock/{sku}
+        summary: Get stock level for a SKU
+        tags: [stock]
+      - method: POST
+        path: /reservations
+        summary: Reserve stock for an order
+        tags: [stock]
+      - method: DELETE
+        path: /reservations/{id}
+        summary: Cancel a stock reservation
+        tags: [stock]
+
+  - id: order-product
+    name: Order API
+    description: Order creation, tracking, and lifecycle management
+    product_page_url: "TODO: https://internal.co/products/orders"
+    github_path: your-org/order-product/api-specification.yml
+    base_url: https://api.orders.internal/v1
+    tags: [orders, checkout, tracking, fulfilment]
+    version: "4.0.0"
+    endpoints:
+      - method: POST
+        path: /orders
+        summary: Create a new order
+        tags: [orders]
+      - method: GET
+        path: /orders/{id}
+        summary: Get order details
+        tags: [orders]
+      - method: GET
+        path: /orders/{id}/status
+        summary: Get current order status
+        tags: [tracking]
+      - method: POST
+        path: /orders/{id}/cancel
+        summary: Cancel an order
+        tags: [orders]
