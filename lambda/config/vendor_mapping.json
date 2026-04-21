@@ -1,0 +1,22 @@
+{
+  "api_to_tables": {
+    "payment-api":   ["payments_raw", "payments_enriched"],
+    "user-api":      ["users_core", "users_profile"],
+    "inventory-api": ["inventory_stock", "inventory_reserve"],
+    "order-api":     ["orders_main", "orders_items", "orders_status"],
+    "catalog-api":   ["catalog_products", "catalog_pricing"]
+  },
+  "table_to_packages": {
+    "payments_raw":       ["billing-core", "payment-gateway"],
+    "payments_enriched":  ["analytics-pkg", "reporting-pkg"],
+    "users_core":         ["auth-service", "identity-pkg"],
+    "users_profile":      ["profile-service", "preferences-pkg"],
+    "inventory_stock":    ["warehouse-pkg", "fulfillment-core"],
+    "inventory_reserve":  ["reservation-pkg", "fulfillment-core"],
+    "orders_main":        ["order-service", "checkout-pkg"],
+    "orders_items":       ["catalog-pkg", "order-service"],
+    "orders_status":      ["notification-pkg", "order-service"],
+    "catalog_products":   ["catalog-pkg", "search-pkg"],
+    "catalog_pricing":    ["pricing-engine", "promotions-pkg"]
+  }
+}
